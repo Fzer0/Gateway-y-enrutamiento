@@ -1,0 +1,32 @@
+<section class="page">
+  <h2 class="page-title">Órdenes</h2>
+  <p class="subtitle">Fuente: <code>GET /api/ordenes → service-orders:3003</code></p>
+
+  <p *ngIf="loading" class="loading">Cargando órdenes...</p>
+  <p *ngIf="error"   class="error-msg">{{ error }}</p>
+
+  <table *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Usuario ID</th>
+        <th>Producto ID</th>
+        <th>Cantidad</th>
+        <th>Total</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let o of ordenes">
+        <td>{{ o.id }}</td>
+        <td>{{ o.usuarioId }}</td>
+        <td>{{ o.productoId }}</td>
+        <td>{{ o.cantidad }}</td>
+        <td>$ {{ o.total | number: '1.2-2' }}</td>
+        <td>
+          <span class="badge badge-{{ o.estado }}">{{ o.estado }}</span>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</section>

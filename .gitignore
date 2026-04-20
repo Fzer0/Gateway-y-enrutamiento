@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+
+# Angular cache
+.angular/
+**/.angular/
+
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Claude Code internal
+.claude/
+
+# Logs
+*.log
+npm-debug.log*

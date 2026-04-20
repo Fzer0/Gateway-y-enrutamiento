@@ -1,0 +1,28 @@
+<section class="page">
+  <h2 class="page-title">Productos</h2>
+  <p class="subtitle">Fuente: <code>GET /api/productos → service-products:3002</code></p>
+
+  <p *ngIf="loading" class="loading">Cargando productos...</p>
+  <p *ngIf="error"   class="error-msg">{{ error }}</p>
+
+  <table *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Categoría</th>
+        <th>Precio</th>
+        <th>Stock</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of productos">
+        <td>{{ p.id }}</td>
+        <td>{{ p.nombre }}</td>
+        <td>{{ p.categoria }}</td>
+        <td>$ {{ p.precio | number: '1.2-2' }}</td>
+        <td>{{ p.stock }}</td>
+      </tr>
+    </tbody>
+  </table>
+</section>

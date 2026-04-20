@@ -1,0 +1,12 @@
+{
+  "name": "microservices-project",
+  "version": "1.0.0",
+  "description": "Proyecto de microservicios con API Gateway",
+  "scripts": {
+    "install:all": "npm i --prefix gateway && npm i --prefix service-users && npm i --prefix service-products && npm i --prefix service-orders",
+    "start:backend": "concurrently --names \"GATEWAY,USERS,PRODUCTS,ORDERS\" -c \"bgBlue.bold,bgGreen.bold,bgYellow.bold,bgRed.bold\" \"npm start --prefix gateway\" \"npm start --prefix service-users\" \"npm start --prefix service-products\" \"npm start --prefix service-orders\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
